@@ -1,0 +1,17 @@
+// Fügt den animierten Hintergrund (Farbflecken, Wellen, Rauschen) in die Seite ein.
+document.addEventListener('DOMContentLoaded', function () {
+    if (document.querySelector('.hintergrund')) return;
+    var bg = document.createElement('div');
+    bg.className = 'hintergrund';
+    bg.setAttribute('aria-hidden', 'true');
+    bg.innerHTML =
+        '<div class="blob blob1"></div>' +
+        '<div class="blob blob2"></div>' +
+        '<div class="blob blob3"></div>' +
+        '<div class="blob blob4"></div>' +
+        '<div class="blob blob5"></div>' +
+        '<div class="welle welle-oben"></div>' +
+        '<div class="welle welle-unten"></div>' +
+        '<div class="rauschen"></div>';
+    document.body.insertBefore(bg, document.body.firstChild);
+});
