@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<div class="blob blob5"></div>' +
         '<div class="welle welle-oben"></div>' +
         '<div class="welle welle-unten"></div>' +
+        '<div class="welle welle-unten2"></div>' +
         '<div class="rauschen"></div>';
     document.body.insertBefore(bg, document.body.firstChild);
 });

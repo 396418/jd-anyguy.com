@@ -59,20 +59,24 @@ html {
     animation: wellen-fluss linear infinite;
 }
 
-/* untere Welle */
+/* Wellen: glatte Sinuskurven, jede Kachel genau eine Periode -> nahtlos */
 .welle-unten {
     top: 0;
-    opacity: 0.2;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cpath d='M0,700 C300,780 660,620 960,700 S1620,620 1920,700 L1920,1080 L0,1080 Z' fill='%231a1740'/%3E%3C/svg%3E");
-    animation-duration: 30s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cpath d='M0,800 C320,760 640,760 960,800 C1280,840 1600,840 1920,800 L1920,1080 L0,1080 Z' fill='%23ffffff' fill-opacity='0.10'/%3E%3C/svg%3E");
+    animation-duration: 40s;
 }
 
-/* obere Welle */
+.welle-unten2 {
+    top: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cpath d='M0,860 C320,830 640,830 960,860 C1280,890 1600,890 1920,860 L1920,1080 L0,1080 Z' fill='%23ffffff' fill-opacity='0.08'/%3E%3C/svg%3E");
+    animation-duration: 28s;
+    animation-direction: reverse;
+}
+
 .welle-oben {
     top: 0;
-    opacity: 0.18;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cpath d='M0,120 C300,40 660,200 960,120 S1620,200 1920,120 L1920,0 L0,0 Z' fill='%231a1740'/%3E%3C/svg%3E");
-    animation-duration: 38s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='none'%3E%3Cpath d='M0,140 C320,175 640,175 960,140 C1280,105 1600,105 1920,140 L1920,0 L0,0 Z' fill='%23ffffff' fill-opacity='0.08'/%3E%3C/svg%3E");
+    animation-duration: 50s;
     animation-direction: reverse;
 }
 
