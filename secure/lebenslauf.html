@@ -6,12 +6,79 @@
     <style>
         body {
             font-family: "Segoe UI", Arial, sans-serif;
-            background: #f0f0f5;
+            background: linear-gradient(180deg, #8fd3f4 0%, #3a9bd5 45%, #0f5c8f 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
             margin: 0;
             padding: 20px;
         }
 
+        /* Wasser-Hintergrund mit Wellen */
+        .wasser {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .welle {
+            position: absolute;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background-repeat: repeat-x;
+            background-size: 50% 100%;
+            animation: wellen-fluss linear infinite, wellen-hub ease-in-out infinite alternate;
+        }
+
+        .welle1 {
+            top: 10%;
+            opacity: 0.35;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C200 0 400 120 600 60 S1000 0 1200 60 V800 H0 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            animation-duration: 22s, 6s;
+        }
+
+        .welle2 {
+            top: 30%;
+            opacity: 0.25;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Cpath d='M0 80 C250 150 350 10 600 80 S950 150 1200 80 V800 H0 Z' fill='%23b3e5fc'/%3E%3C/svg%3E");
+            animation-duration: 16s, 7s;
+            animation-direction: reverse, alternate;
+        }
+
+        .welle3 {
+            top: 52%;
+            opacity: 0.3;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C300 120 300 -10 600 50 S900 120 1200 50 V800 H0 Z' fill='%230277bd'/%3E%3C/svg%3E");
+            animation-duration: 12s, 5s;
+        }
+
+        .welle4 {
+            top: 72%;
+            opacity: 0.35;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C200 130 400 10 600 70 S1000 130 1200 70 V800 H0 Z' fill='%2301579b'/%3E%3C/svg%3E");
+            animation-duration: 9s, 4s;
+            animation-direction: reverse, alternate;
+        }
+
+        @keyframes wellen-fluss {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        @keyframes wellen-hub {
+            from { margin-top: -15px; }
+            to   { margin-top: 15px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .welle { animation: none; }
+        }
+
         .cv-wrapper {
+            position: relative;
+            z-index: 1;
             max-width: 1000px;
             margin: auto;
             background: #ffffff;
@@ -25,7 +92,7 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            border-bottom: 4px solid #e91e63;
+            border-bottom: 4px solid #e0c2cd;
             padding-bottom: 25px;
             margin-bottom: 40px;
             padding-right: 80px;
@@ -41,8 +108,9 @@
             width: 170px;
             height: 170px;
             object-fit: cover;
+            object-position: center 30%;
             border-radius: 50%;
-            border: 5px solid #e91e63;
+            border: 5px solid #e0c2cd;
             box-shadow: 0 8px 20px rgba(0,0,0,0.18);
         }
         /* Kontakt */
@@ -53,7 +121,7 @@
         }
 
         .contact a {
-            color: #e91e63;
+            color: #a8697f;
             text-decoration: none;
         }
 
@@ -63,7 +131,7 @@
             margin-bottom: 10px;
             font-size: 26px;
             color: #333;
-            border-left: 6px solid #e91e63;
+            border-left: 6px solid #e0c2cd;
             padding-left: 12px;
         }
 
@@ -104,7 +172,7 @@
 
         .back a {
             text-decoration: none;
-            color: #e91e63;
+            color: #a8697f;
             font-size: 16px;
         }
 
@@ -123,6 +191,13 @@
 </head>
 
 <body>
+
+<div class="wasser">
+    <div class="welle welle1"></div>
+    <div class="welle welle2"></div>
+    <div class="welle welle3"></div>
+    <div class="welle welle4"></div>
+</div>
 
 <div class="cv-wrapper">
 
